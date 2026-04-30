@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Página de prueba para una sucursal en El Tambo del hospital MedVita">
+    <title>MedVita — Sucursal Centro</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- 
+        Google Fonts: 
+        Esto se referencio solo para el uso de fuentes de nuestra pagina
+        Se usa Rajdhani para títulos, Lato para texto normal 
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet"
+    />
+</head>
+<body>
+
+    <!-- ===================== HEADER / NAV ===================== -->
+    <header class="site-header">
+        <div class="header-inner">
+        <!-- Logo del hospital (solo sera una cruz en este caso)-->
+        <div class="logo">
+            <span class="logo-icon">✚</span>
+            <span class="logo-text">MedVita <em>Centro</em></span>
+        </div>
+
+        <!-- Barra de Navegación principal -->
+        <nav class="main-nav" id="mainNav">
+            <a href="#inicio"    class="nav-link active">Inicio</a>
+            <a href="#servicios" class="nav-link">Servicios</a>
+            <a href="#horarios"  class="nav-link">Horarios</a>
+            <a href="#cita"      class="nav-link">Cita</a>
+            <a href="#contacto"  class="nav-link">Contacto</a>
+        </nav>
+
+        <!-- Botón hamburguesa para móvil -->
+        <button class="hamburger" id="menuBtn" aria-label="Abrir menú">
+            <span></span><span></span><span></span>
+        </button>
+        </div>
+    </header>
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="inicio">
+        <!-- Canvas de fondo animado (partículas) -->
+        <canvas id="heroCanvas"></canvas>
+
+        <div class="hero-content">
+        <p class="hero-tag">Sucursal · El Tambo Huancayo</p>
+        <h1 class="hero-title">Tu salud,<br /><span class="accent">nuestra prioridad</span></h1>
+        <p class="hero-sub">
+            Atención médica de calidad con especialistas certificados,
+            a pasos de donde necesitas estar.
+        </p>
+
+        <!-- Contador de FPS (requisito paso 5) — se muestra en la esquina del canvas -->
+        <div class="fps-box" id="fpsBox">FPS: --</div>
+
+        <div class="hero-actions">
+            <a href="#cita"      class="btn btn-primary">Reservar cita</a>
+            <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
+        </div>
+        </div>
+
+        <!-- Tarjetas flotantes de estadísticas -->
+        <div class="hero-stats">
+        <div class="stat-card">
+            <span class="stat-num">12+</span>
+            <span class="stat-label">Especialidades</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-num">24h</span>
+            <span class="stat-label">Urgencias</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-num">84%</span>
+            <span class="stat-label">Satisfacción</span>
+        </div>
+        </div>
+    </section>
+
+    <!-- ===================== SERVICIOS ===================== -->
+    <section class="section" id="servicios">
+        <div class="container">
+        <h2 class="section-title">Nuestros <span class="accent">Servicios</span></h2>
+        <p class="section-sub">Cobertura integral para ti y tu familia en un solo lugar.</p>
+
+        <!-- Las tarjetas se generan con JS (manipulación DOM dinámica — paso 3) -->
+        <div class="cards-grid" id="serviciosGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===================== HORARIOS ===================== -->
+    <section class="section section-dark" id="horarios">
+        <div class="container">
+        <h2 class="section-title">Horarios de <span class="accent">Atención</span></h2>
+
+        <div class="schedule-wrapper">
+            <div class="schedule-table">
+            <div class="sch-row sch-head">
+                <span>Día</span><span>Consulta General</span><span>Especialidades</span><span>Urgencias</span>
+            </div>
+            <div class="sch-row"><span>Lunes - Viernes</span><span>7:00 - 20:00</span><span>8:00 - 18:00</span><span>24 hrs.</span></div>
+            <div class="sch-row"><span>Sábado</span><span>8:00 - 14:00</span><span>9:00 - 13:00</span><span>24 hrs.</span></div>
+            <div class="sch-row"><span>Domingo</span><span>Cerrado</span><span>Cerrado</span><span>24 h</span></div>
+            </div>
+
+            <div class="urgencias-box">
+            <span class="urg-icon">🚨</span>
+            <strong>Urgencias disponibles las 24 horas</strong>
+            <p>Llama directo: <a href="tel:+5116009999">+51 999 888 777</a></p>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- ===================== RESERVAR CITA ===================== -->
+    <section class="section" id="cita">
+        <div class="container">
+        <h2 class="section-title">Reserva tu <span class="accent">Cita</span> aqui</h2>
+        <p class="section-sub">Completa el formulario y nos pondremos en contacto</p>
+
+        <div class="form-wrapper">
+            <!-- Inputs del formulario — validación gestionada con JS (paso 3) -->
+            <div class="form-group">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" placeholder="Ej. Luis Hernández López" />
+            <span class="field-error" id="errNombre"></span>
+            </div>
+
+            <div class="form-group">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" placeholder="ejemplo@gmail.com" />
+            <span class="field-error" id="errEmail"></span>
+            </div>
+
+            <div class="form-group">
+            <label for="especialidad">Especialidad</label>
+            <select id="especialidad">
+                <option value="">— Seleccionar una Esp. —</option>
+                <option>Medicina General</option>
+                <option>Pediatría</option>
+                <option>Cardiología</option>
+                <option>Neurología</option>
+                <option>Traumatología</option>
+                <option>Ginecología</option>
+            </select>
+            <span class="field-error" id="errEsp"></span>
+            </div>
+
+            <div class="form-group">
+            <label for="fecha">Fecha preferida</label>
+            <input type="date" id="fecha" />
+            <span class="field-error" id="errFecha"></span>
+            </div>
+
+            <!-- Botón que dispara la validación JS -->
+            <button class="btn btn-primary btn-full" id="btnCita">Solicitar cita</button>
+
+            <!-- Mensaje de éxito (oculto por defecto) -->
+            <div class="success-msg" id="successMsg" style="display:none;">
+            ✅ ¡Cita solicitada con éxito! Te contactaremos pronto.
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- ===================== CONTACTO ===================== -->
+    <section class="section section-dark" id="contacto">
+        <div class="container contact-grid">
+        <div>
+            <h2 class="section-title">¿Dónde <span class="accent">encontrarnos?</span></h2>
+            <ul class="contact-list">
+            <li><span class="c-icon">📍</span> Jr. Ucayali N° 850, El Tambo Huancayo</li>
+            <li><span class="c-icon">📞</span> +51 999 888 7777</li>
+            <li><span class="c-icon">✉️</span> atencion.cliente@medvita.pe</li>
+            <li><span class="c-icon">🕐</span> Urgencias 24 h · L-V 7:00 - 20:00</li>
+            </ul>
+        </div>
+
+        <!-- Mapa placeholder -->
+        <div class="map-placeholder">
+            <span>📍 El Tambo Huancayo</span>
+            <p>Jr. Ucayali N° 850</p>
+        </div>
+        </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="site-footer">
+        <p>&copy; 2025 MedVita Sucursal Centro · Todos los derechos reservados</p>
+        <p class="footer-sub">Dispuestos a contribuir a la buena salud</p>
+    </footer>
+
+    <!-- Cargamos el script al final para que el DOM ya esté listo -->
+    <script src="app.js" defer></script>
+
+</body>
+</html>
