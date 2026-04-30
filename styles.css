@@ -142,7 +142,7 @@ a { text-decoration: none; color: inherit; }
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 0;
+  z-index: 1;
 }
 
 /* Degradado encima del canvas para que el texto se lea bien */
@@ -155,7 +155,7 @@ a { text-decoration: none; color: inherit; }
     rgba(10,10,15,0.92) 40%,
     rgba(61,24,128,0.3) 100%
   );
-  z-index: 1;
+  z-index: 0;
 }
 
 .hero-content {

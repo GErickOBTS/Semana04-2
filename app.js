@@ -243,11 +243,20 @@
   var estado   = crearEstadoAnimacion(); // closure del estado
   var contFPS  = crearContadorFPS();    // closure del FPS
 
+  // Variables para el texto "MED"
+  var textoVisible = true;
+  var texto = "MED";
+  var textoX = 0;
+  var textoY = 0;
+
   /* Ajusta el tamaño del canvas al de la ventana */
   function ajustarCanvas() {
     if (!canvas) return;
     canvas.width  = canvas.offsetWidth;
     canvas.height = canvas.offsetHeight;
+    // Centrar el texto en el canvas
+    textoX = canvas.width * 0.75;
+    textoY = canvas.height / 2;
   }
 
   /* Crea una partícula con valores aleatorios */
@@ -341,6 +350,25 @@
         }
       }
     }
+
+    // Dibujar el texto "MED" si está visible y en pantalla grande
+    if (textoVisible && window.innerWidth >= 768) {
+      // Configurar sombra ANTES de dibujar
+      contexto.shadowColor = "rgba(155, 92, 255, 0.9)";
+      contexto.shadowBlur = 40;
+      contexto.shadowOffsetX = 0;
+      contexto.shadowOffsetY = 0;
+      
+      contexto.font = "bold 80px 'Rajdhani', sans-serif";
+      contexto.fillStyle = "rgba(155, 92, 255, 0.8) bolder";
+      contexto.textAlign = "center";
+      contexto.textBaseline = "middle";
+      contexto.fillText(texto, textoX, textoY);
+      
+      // Remover sombra para no afectar las líneas de conexión
+      contexto.shadowColor = "transparent";
+      contexto.shadowBlur = 0;
+    }
   }
 
   /* Arranca la animación si hay canvas */
@@ -352,10 +380,39 @@
     requestAnimationFrame(animarCanvas);
   }
 
+  /* Event listener para desintegrar el texto al click */
+  if (canvas) {
+    canvas.addEventListener('click', function(event) {
+      if (textoVisible) {
+        // Generar explosión de partículas desde el centro del texto
+        for (var i = 0; i < 20; i++) {
+          var angle = Math.random() * Math.PI * 2;  // Dirección aleatoria
+          var speed = 100 + Math.random() * 200;     // Velocidad alta para explosión
+          var p = {
+            x: textoX + (Math.random() - 0.5) * 10,  // Pequeña variación desde el centro
+            y: textoY + (Math.random() - 0.5) * 10,
+            r: Math.random() * 4 + 2,  // Tamaño entre 2 y 6
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            op: 1  // Opacidad inicial alta
+          };
+          estado.getParticulas().push(p);
+        }
+        textoVisible = false;  // Ocultar el texto después de la explosión
+      }
+    });
+  }
+
   /* Si cambia el tamaño de ventana, re-ajustamos el canvas */
   window.addEventListener("resize", function () {
     ajustarCanvas();
     iniciarParticulas(60); // recreamos partículas para el nuevo tamaño
+    // Ocultar texto en dispositivos pequeños para responsividad
+    if (window.innerWidth < 768) {
+      textoVisible = false;
+    } else {
+      textoVisible = true;
+    }
   });
 
   /* ----------------------------------------------------------
